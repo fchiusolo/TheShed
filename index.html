@@ -119,6 +119,19 @@
       0% { transform: scale(0.86); }
       100% { transform: scale(1); }
     }
+    @keyframes poofPop {
+      0% { opacity: 0; transform: scale(0.6) translateY(10px); }
+      55% { opacity: 1; transform: scale(1.08) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes sheetSway {
+      0%, 100% { transform: rotate(-0.5deg); }
+      50% { transform: rotate(0.7deg); }
+    }
+    @keyframes revealLift {
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
 
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
@@ -136,6 +149,16 @@
         animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
         /* Physics-based spring overshoot */
         animation-timing-function: linear(0, 0.25 10%, 0.78 24%, 1.07 44%, 1.03 60%, 0.99 78%, 1);
+      }
+      .poof-pop {
+        animation: poofPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+      .reveal-lift {
+        animation: revealLift 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .tag-sway {
+        transform-origin: top center;
+        animation: sheetSway 4.2s ease-in-out infinite;
       }
     }
 
@@ -358,127 +381,249 @@
       </div>
     </section>
 
-    <!-- Section 3: The Attic ("In the Attic" — Vintage Wooden Shelf) -->
-    <section id="attic" class="max-w-5xl mx-auto px-gutter-lg sm:px-page-margin py-gutter-xl sm:py-section">
+    <!-- Section 3: The Attic ("In the Attic" — Dust-Sheeted Prototypes) -->
+    <section id="attic" class="max-w-6xl mx-auto px-gutter-lg sm:px-page-margin py-gutter-xl sm:py-section">
       <div class="flex flex-col gap-gutter-lg sm:gap-gutter-xl">
         <header class="flex flex-col items-center text-center gap-gutter-xs">
-          <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-ink">In the Attic</h2>
+          <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-ink text-balance">In the Attic</h2>
           <p class="font-body text-body-sm sm:text-body-md text-ink-muted italic">Earlier builds and retired experiments</p>
         </header>
 
-        <div class="flex flex-col items-stretch">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg md:px-gutter-lg items-end">
+        <!-- 3 Dust-Sheeted Prototypes Directly on Cream Paper (Zero UI Cards, Zero Links) -->
+        <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-start pt-gutter-md">
 
-            <!-- Keepsake 1: Lumen -->
-            <div class="flex flex-col items-stretch h-full">
-              <div class="px-gutter-md md:px-0 flex-1 flex flex-col">
-                <article class="flex-1 bg-surface text-on-surface border-2 border-ink rounded p-gutter-md shadow-[3px_3px_0_#3A3A3A] flex flex-col gap-gutter-sm">
-                  <img
-                    src="assets/images/projects/lumen.jpg"
-                    alt="Minimalist illustration of a classic brass telescope resting beside an open eyepiece case"
-                    width="1152"
-                    height="864"
-                    loading="lazy"
-                    decoding="async"
-                    class="w-full aspect-[4/3] object-cover rounded-sm border-2 border-ink"
-                  >
-                  <h3 class="font-title text-title-md text-ink">Lumen</h3>
-                  <p class="font-body text-body-sm text-ink-muted text-pretty">
-                    A guided field companion for telescope observation.
-                  </p>
-                </article>
-              </div>
-              <!-- Mobile Individual Shelf -->
-              <div class="md:hidden w-full" aria-hidden="true">
-                <div class="h-4 w-full bg-wood-light border-2 border-ink rounded-sm"></div>
-                <div class="h-2 w-full bg-wood-mid border-x-2 border-b-2 border-ink rounded-b-sm"></div>
-                <div class="flex justify-between px-8">
-                  <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><path d="M4 2H28V8L10 26H4V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>
-                  <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><path d="M28 2H4V8L22 26H28V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <!-- Prototype 1: Lumen (Draped by default) -->
+          <div class="flex flex-col items-center text-center">
+            <button
+              type="button"
+              id="sheet-btn-lumen"
+              data-attic-item="lumen"
+              aria-expanded="false"
+              aria-controls="caption-lumen"
+              aria-label="Toggle dust sheet for Lumen"
+              class="group relative w-full max-w-[340px] h-[270px] sm:h-[310px] md:h-[340px] flex flex-col items-center justify-end rounded cursor-pointer"
+            >
+              <!-- Draped Linen Sheet State -->
+              <div data-state="draped" class="relative w-full h-full flex flex-col items-center justify-end pb-gutter-md transition-transform duration-state-change ease-state-change group-hover:-translate-y-1.5">
+                <img
+                  src="assets/images/dust-sheet-lumen.webp"
+                  alt="Cream-linen dust sheet draped over a tripod telescope"
+                  width="768"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                  class="relative z-10 w-60 h-60 sm:w-64 sm:h-64 md:w-72 md:h-72 object-contain object-bottom select-none pointer-events-none"
+                >
+                <div class="w-40 sm:w-44 h-3.5 rounded-full bg-ink/10 blur-[2px] -mt-2" aria-hidden="true"></div>
+
+                <!-- Strung Paper Luggage Tag -->
+                <div class="tag-sway absolute right-2 sm:right-4 top-[96px] sm:top-[116px] md:top-[132px] z-20 flex items-center pointer-events-none">
+                  <svg class="w-6 h-5 -mr-1 text-ink shrink-0" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+                    <path d="M2 14C10 10 18 10 26 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                  <div class="bg-cream-paper border-2 border-ink rounded-sm px-gutter-md py-gutter-xs flex items-center gap-gutter-xs shadow-[2px_2px_0_#3A3A3A] group-hover:rotate-2 transition-transform duration-state-change">
+                    <span class="w-2 h-2 rounded-full border border-ink bg-terracotta" aria-hidden="true"></span>
+                    <span class="font-title text-title-md text-ink">Lumen</span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Keepsake 2: Morsel -->
-            <div class="flex flex-col items-stretch h-full">
-              <div class="px-gutter-md md:px-0 flex-1 flex flex-col">
-                <article class="flex-1 bg-surface text-on-surface border-2 border-ink rounded p-gutter-md shadow-[3px_3px_0_#3A3A3A] flex flex-col gap-gutter-sm">
-                  <img
-                    src="assets/images/projects/morsel.jpg"
-                    alt="Minimalist illustration of a small kitchen robot holding a printed recipe card"
-                    width="1152"
-                    height="864"
-                    loading="lazy"
-                    decoding="async"
-                    class="w-full aspect-[4/3] object-cover rounded-sm border-2 border-ink"
-                  >
-                  <h3 class="font-title text-title-md text-ink">Morsel</h3>
-                  <p class="font-body text-body-sm text-ink-muted text-pretty">
-                    Extract structured recipes from YouTube cooking videos using on-device AI.
-                  </p>
-                </article>
-              </div>
-              <!-- Mobile Individual Shelf -->
-              <div class="md:hidden w-full" aria-hidden="true">
-                <div class="h-4 w-full bg-wood-light border-2 border-ink rounded-sm"></div>
-                <div class="h-2 w-full bg-wood-mid border-x-2 border-b-2 border-ink rounded-b-sm"></div>
-                <div class="flex justify-between px-8">
-                  <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><path d="M4 2H28V8L10 26H4V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>
-                  <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><path d="M28 2H4V8L22 26H28V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>
+              <!-- Uncovered State -->
+              <div data-state="uncovered" class="hidden relative w-full h-full flex flex-col items-center justify-center reveal-lift">
+                <div data-poof class="poof-pop absolute -top-2 left-2 z-20 flex items-center gap-gutter-xs pointer-events-none">
+                  <svg class="w-20 h-16" viewBox="0 0 90 72" fill="none" aria-hidden="true">
+                    <path d="M22 52C12 52 6 45 6 37C6 30 12 24 19 23C22 13 31 7 42 7C51 7 58 11 62 18C69 17 76 22 77 30C83 32 86 38 84 44C82 50 76 54 68 54H24L22 52Z" fill="#FAF2E1" stroke="#3A3A3A" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M68 12L71 18L78 19L73 24L74 30L68 27L62 30L63 24L58 19L65 18L68 12Z" fill="#E89B6C" stroke="#3A3A3A" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M16 14C19 10 24 12 23 16C22 20 17 19 18 15" stroke="#3A3A3A" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <span class="font-display text-title-md text-wood-dark -rotate-12 -ml-4">POOF!</span>
                 </div>
-              </div>
-            </div>
 
-            <!-- Keepsake 3: Moonlit -->
-            <div class="flex flex-col items-stretch h-full">
-              <div class="px-gutter-md md:px-0 flex-1 flex flex-col">
-                <article class="flex-1 bg-surface text-on-surface border-2 border-ink rounded p-gutter-md shadow-[3px_3px_0_#3A3A3A] flex flex-col gap-gutter-sm">
-                  <img
-                    src="assets/images/projects/moonlit.jpg"
-                    alt="Minimalist illustration of an open bedtime storybook beneath a softly glowing moon"
-                    width="1152"
-                    height="864"
-                    loading="lazy"
-                    decoding="async"
-                    class="w-full aspect-[4/3] object-cover rounded-sm border-2 border-ink"
-                  >
-                  <h3 class="font-title text-title-md text-ink">Moonlit</h3>
-                  <p class="font-body text-body-sm text-ink-muted text-pretty">
-                    Gentle, personalized bedtime stories for kids, generated with a single tap.
-                  </p>
-                </article>
-              </div>
-              <!-- Mobile Individual Shelf -->
-              <div class="md:hidden w-full" aria-hidden="true">
-                <div class="h-4 w-full bg-wood-light border-2 border-ink rounded-sm"></div>
-                <div class="h-2 w-full bg-wood-mid border-x-2 border-b-2 border-ink rounded-b-sm"></div>
-                <div class="flex justify-between px-8">
-                  <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><path d="M4 2H28V8L10 26H4V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>
-                  <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><path d="M28 2H4V8L22 26H28V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>
+                <div class="absolute top-6 right-1 sm:right-2 z-20 bg-terracotta text-on-terracotta border-2 border-ink rounded-sm px-gutter-sm py-gutter-xs rotate-[8deg] shadow-[2px_2px_0_#3A3A3A] pointer-events-none">
+                  <span class="font-label text-label-sm uppercase tracking-wider">CLOUDED OUT</span>
                 </div>
-              </div>
-            </div>
 
+                <img
+                  src="assets/images/projects/lumen.jpg"
+                  alt="Minimalist illustration of a classic brass telescope resting beside an open eyepiece case"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-64 h-48 sm:w-72 sm:h-56 object-cover rounded border-2 border-ink/20"
+                >
+
+                <svg class="absolute bottom-3 right-2 w-24 h-16 pointer-events-none" viewBox="0 0 100 68" fill="none" aria-hidden="true">
+                  <path d="M14 58C24 38 48 16 74 14C88 13 94 26 88 44C82 58 58 64 14 58Z" fill="#FAF2E1" stroke="#3A3A3A" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M36 52C48 40 62 30 78 28" stroke="#3A3A3A" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </button>
+
+            <div id="caption-lumen" class="hidden max-w-xs flex flex-col items-center gap-gutter-xs pt-gutter-sm">
+              <h3 class="font-title text-title-lg text-ink">Lumen</h3>
+              <p class="font-body text-body-sm text-ink-muted text-pretty">
+                A guided field companion for telescope observation.
+              </p>
+            </div>
           </div>
 
-          <!-- Desktop Wide Vintage Wooden Shelf Plank + 2 Dark Brackets -->
-          <div class="hidden md:block relative w-full" aria-hidden="true">
-            <div class="h-5 w-full bg-wood-light border-2 border-ink rounded-sm relative overflow-hidden">
-              <svg class="w-full h-full opacity-25 text-wood-dark" preserveAspectRatio="none" viewBox="0 0 800 20" fill="none">
-                <path d="M20 7 H260 M310 12 H620 M660 6 H780" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="h-2.5 w-full bg-wood-mid border-x-2 border-b-2 border-ink rounded-b-sm shadow-[0_4px_0_rgba(58,58,58,0.12)]"></div>
-            <div class="flex justify-between px-16 lg:px-24">
-              <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
-                <path d="M4 2H28V8L10 26H4V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/>
-              </svg>
-              <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
-                <path d="M28 2H4V8L22 26H28V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/>
-              </svg>
+          <!-- Prototype 2: Morsel (Draped by default) -->
+          <div class="flex flex-col items-center text-center">
+            <button
+              type="button"
+              id="sheet-btn-morsel"
+              data-attic-item="morsel"
+              aria-expanded="false"
+              aria-controls="caption-morsel"
+              aria-label="Toggle dust sheet for Morsel"
+              class="group relative w-full max-w-[340px] h-[270px] sm:h-[310px] md:h-[340px] flex flex-col items-center justify-end rounded cursor-pointer"
+            >
+              <!-- Draped Linen Sheet State -->
+              <div data-state="draped" class="relative w-full h-full flex flex-col items-center justify-end pb-gutter-md transition-transform duration-state-change ease-state-change group-hover:-translate-y-1.5">
+                <img
+                  src="assets/images/dust-sheet-morsel.webp"
+                  alt="Cream-linen dust sheet draped over a round domed kitchen robot"
+                  width="768"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                  class="relative z-10 w-60 h-60 sm:w-64 sm:h-64 md:w-72 md:h-72 object-contain object-bottom select-none pointer-events-none"
+                >
+                <div class="w-40 sm:w-44 h-3.5 rounded-full bg-ink/10 blur-[2px] -mt-2" aria-hidden="true"></div>
+
+                <!-- Strung Paper Luggage Tag -->
+                <div class="tag-sway absolute right-2 sm:right-3 top-[120px] sm:top-[142px] md:top-[160px] z-20 flex items-center pointer-events-none">
+                  <svg class="w-6 h-5 -mr-1 text-ink shrink-0" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+                    <path d="M2 12C10 9 18 9 26 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                  <div class="bg-cream-paper border-2 border-ink rounded-sm px-gutter-md py-gutter-xs flex items-center gap-gutter-xs shadow-[2px_2px_0_#3A3A3A] group-hover:rotate-2 transition-transform duration-state-change">
+                    <span class="w-2 h-2 rounded-full border border-ink bg-terracotta" aria-hidden="true"></span>
+                    <span class="font-title text-title-md text-ink">Morsel</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Uncovered State -->
+              <div data-state="uncovered" class="hidden relative w-full h-full flex flex-col items-center justify-center reveal-lift">
+                <div data-poof class="poof-pop absolute -top-2 left-2 z-20 flex items-center gap-gutter-xs pointer-events-none">
+                  <svg class="w-20 h-16" viewBox="0 0 90 72" fill="none" aria-hidden="true">
+                    <path d="M26 50C18 42 28 30 22 20C18 14 26 8 34 12" stroke="#3A3A3A" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M44 52C36 40 48 28 40 16C36 10 46 6 52 12" stroke="#3A3A3A" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="64" cy="24" r="9" fill="#FAF2E1" stroke="#3A3A3A" stroke-width="2"/>
+                    <circle cx="64" cy="24" r="3" fill="#E89B6C" stroke="#3A3A3A" stroke-width="1.5"/>
+                  </svg>
+                  <span class="font-display text-title-md text-wood-dark -rotate-12 -ml-4">SIZZLE!</span>
+                </div>
+
+                <div class="absolute top-6 right-1 sm:right-2 z-20 bg-terracotta text-on-terracotta border-2 border-ink rounded-sm px-gutter-sm py-gutter-xs rotate-[8deg] shadow-[2px_2px_0_#3A3A3A] pointer-events-none">
+                  <span class="font-label text-label-sm uppercase tracking-wider">OVERCOOKED</span>
+                </div>
+
+                <img
+                  src="assets/images/projects/morsel.jpg"
+                  alt="Minimalist illustration of a small kitchen robot holding a printed recipe card"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-64 h-48 sm:w-72 sm:h-56 object-cover rounded border-2 border-ink/20"
+                >
+
+                <svg class="absolute bottom-3 right-2 w-24 h-16 pointer-events-none" viewBox="0 0 100 68" fill="none" aria-hidden="true">
+                  <path d="M14 58C24 38 48 16 74 14C88 13 94 26 88 44C82 58 58 64 14 58Z" fill="#FAF2E1" stroke="#3A3A3A" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M36 52C48 40 62 30 78 28" stroke="#3A3A3A" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </button>
+
+            <div id="caption-morsel" class="hidden max-w-xs flex flex-col items-center gap-gutter-xs pt-gutter-sm">
+              <h3 class="font-title text-title-lg text-ink">Morsel</h3>
+              <p class="font-body text-body-sm text-ink-muted text-pretty">
+                Extract structured recipes from YouTube cooking videos using on-device AI.
+              </p>
             </div>
           </div>
+
+          <!-- Prototype 3: Moonlit (Draped by default) -->
+          <div class="flex flex-col items-center text-center">
+            <button
+              type="button"
+              id="sheet-btn-moonlit"
+              data-attic-item="moonlit"
+              aria-expanded="false"
+              aria-controls="caption-moonlit"
+              aria-label="Toggle dust sheet for Moonlit"
+              class="group relative w-full max-w-[340px] h-[210px] sm:h-[250px] md:h-[340px] flex flex-col items-center justify-end rounded cursor-pointer"
+            >
+              <!-- Draped Linen Sheet State -->
+              <div data-state="draped" class="relative w-full h-full flex flex-col items-center justify-end pb-gutter-md transition-transform duration-state-change ease-state-change group-hover:-translate-y-1.5">
+                <img
+                  src="assets/images/dust-sheet-moonlit.webp"
+                  alt="Cream-linen dust sheet draped over an open storybook"
+                  width="768"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                  class="relative z-10 w-60 h-60 sm:w-64 sm:h-64 md:w-72 md:h-72 object-contain object-bottom select-none pointer-events-none"
+                >
+                <div class="w-48 sm:w-56 h-3.5 rounded-full bg-ink/10 blur-[2px] -mt-2" aria-hidden="true"></div>
+
+                <!-- Strung Paper Luggage Tag -->
+                <div class="tag-sway absolute right-2 sm:right-3 bottom-14 md:bottom-auto md:top-[204px] z-20 flex items-center pointer-events-none">
+                  <svg class="w-5 h-5 -mr-1 text-ink shrink-0" viewBox="0 0 24 20" fill="none" aria-hidden="true">
+                    <path d="M2 14C8 10 15 10 22 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                  <div class="bg-cream-paper border-2 border-ink rounded-sm px-gutter-md py-gutter-xs flex items-center gap-gutter-xs shadow-[2px_2px_0_#3A3A3A] group-hover:rotate-2 transition-transform duration-state-change">
+                    <span class="w-2 h-2 rounded-full border border-ink bg-sage" aria-hidden="true"></span>
+                    <span class="font-title text-title-md text-ink">Moonlit</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Uncovered State -->
+              <div data-state="uncovered" class="hidden relative w-full h-full flex flex-col items-center justify-center reveal-lift">
+                <div data-poof class="poof-pop absolute -top-2 left-2 z-20 flex items-center gap-gutter-xs pointer-events-none">
+                  <svg class="w-20 h-16" viewBox="0 0 90 72" fill="none" aria-hidden="true">
+                    <path d="M18 44H32L18 58H32" stroke="#3A3A3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M40 28H52L40 40H52" stroke="#3A3A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M62 12L65 18L71 19L66 23L67 29L62 26L57 29L58 23L53 19L59 18L62 12Z" fill="#E89B6C" stroke="#3A3A3A" stroke-width="1.6" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="font-display text-title-md text-wood-dark -rotate-12 -ml-4">ZZZ...</span>
+                </div>
+
+                <div class="absolute top-6 right-1 sm:right-2 z-20 bg-sage text-on-sage border-2 border-ink rounded-sm px-gutter-sm py-gutter-xs rotate-[8deg] shadow-[2px_2px_0_#3A3A3A] pointer-events-none">
+                  <span class="font-label text-label-sm uppercase tracking-wider">FAST ASLEEP</span>
+                </div>
+
+                <img
+                  src="assets/images/projects/moonlit.jpg"
+                  alt="Minimalist illustration of an open bedtime storybook beneath a softly glowing moon"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-64 h-48 sm:w-72 sm:h-56 object-cover rounded border-2 border-ink/20"
+                >
+
+                <svg class="absolute bottom-3 right-2 w-24 h-16 pointer-events-none" viewBox="0 0 100 68" fill="none" aria-hidden="true">
+                  <path d="M14 58C24 38 48 16 74 14C88 13 94 26 88 44C82 58 58 64 14 58Z" fill="#FAF2E1" stroke="#3A3A3A" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M36 52C48 40 62 30 78 28" stroke="#3A3A3A" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </button>
+
+            <div id="caption-moonlit" class="hidden max-w-xs flex flex-col items-center gap-gutter-xs pt-gutter-sm">
+              <h3 class="font-title text-title-lg text-ink">Moonlit</h3>
+              <p class="font-body text-body-sm text-ink-muted text-pretty">
+                Gentle, personalized bedtime stories for kids, generated with a single tap.
+              </p>
+            </div>
+          </div>
+
         </div>
+
+        <p id="attic-status" class="sr-only" aria-live="polite"></p>
       </div>
     </section>
 
@@ -679,6 +824,84 @@
         var preloadRome = new Image();
         preloadRome.src = 'assets/images/shed-floating-rome.webp';
       });
+    })();
+
+    (function () {
+      var atticMeta = {
+        lumen: { name: 'Lumen', stamp: 'Clouded out' },
+        morsel: { name: 'Morsel', stamp: 'Overcooked' },
+        moonlit: { name: 'Moonlit', stamp: 'Fast asleep' }
+      };
+      var atticIds = ['lumen', 'morsel', 'moonlit'];
+      var activeAtticItem = null;
+      var reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var atticStatus = document.getElementById('attic-status');
+
+      function renderAttic(changedId) {
+        atticIds.forEach(function (id) {
+          var btn = document.getElementById('sheet-btn-' + id);
+          if (!btn) return;
+          var draped = btn.querySelector('[data-state="draped"]');
+          var uncovered = btn.querySelector('[data-state="uncovered"]');
+          var poof = btn.querySelector('[data-poof]');
+          var caption = document.getElementById('caption-' + id);
+          var isUncovered = id === activeAtticItem;
+
+          btn.setAttribute('aria-expanded', isUncovered ? 'true' : 'false');
+          draped.classList.toggle('hidden', isUncovered);
+          uncovered.classList.toggle('hidden', !isUncovered);
+          caption.classList.toggle('hidden', !isUncovered);
+
+          // Ensure Moonlit has enough room on mobile when uncovered
+          if (id === 'moonlit') {
+            btn.classList.toggle('h-[210px]', !isUncovered);
+            btn.classList.toggle('sm:h-[250px]', !isUncovered);
+            btn.classList.toggle('h-[270px]', isUncovered);
+            btn.classList.toggle('sm:h-[310px]', isUncovered);
+          }
+
+          if (isUncovered && id === changedId && !reducedMotionQuery.matches) {
+            uncovered.classList.remove('reveal-lift');
+            void uncovered.offsetWidth;
+            uncovered.classList.add('reveal-lift');
+            if (poof) {
+              poof.classList.remove('poof-pop');
+              void poof.offsetWidth;
+              poof.classList.add('poof-pop');
+            }
+          }
+        });
+
+        if (atticStatus && changedId) {
+          var info = atticMeta[changedId];
+          if (activeAtticItem === changedId) {
+            atticStatus.textContent = 'Uncovered ' + info.name + ': ' + info.stamp + '.';
+          } else {
+            atticStatus.textContent = 'Re-draped ' + info.name + '.';
+          }
+        }
+      }
+
+      atticIds.forEach(function (id) {
+        var btn = document.getElementById('sheet-btn-' + id);
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          activeAtticItem = activeAtticItem === id ? null : id;
+          renderAttic(id);
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && activeAtticItem !== null) {
+          var closingId = activeAtticItem;
+          activeAtticItem = null;
+          renderAttic(closingId);
+          var btn = document.getElementById('sheet-btn-' + closingId);
+          if (btn) btn.focus();
+        }
+      });
+
+      renderAttic(null);
     })();
   </script>
 </body>

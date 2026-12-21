@@ -1,213 +1,685 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The Shed - A small workshop where independent software projects are built">
-    <title>The Shed</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Shed — A small workshop where independent software projects are built">
+  <title>The Shed</title>
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
 
-    <!-- Google Fonts - Comic Neue -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+  <!-- Google Fonts - Fredoka & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
 
-    <!-- TailwindCSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Tailwind Config -->
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Comic Neue', '-apple-system', 'BlinkMacSystemFont', 'San Francisco',
-                     'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif']
-            },
-            colors: {
-              'sky-blue': '#7BA3C0',
-              'warm-orange': '#E89B6C',
-              'sage-green': '#6B9B7E',
-              'charcoal': '#3A3A3A',
-              'warm-gray': '#6B6B6B',
-              'light-cream': '#F8F6F3',
-              'border-gray': '#E0DDD9',
-              'golden-yellow': '#F4C45E',
-              'soft-blue-gray': '#8FA8BC'
-            },
-            boxShadow: {
-              'comic': '4px 4px 0px 0px rgba(58, 58, 58, 1)',
-              'comic-hover': '2px 2px 0px 0px rgba(58, 58, 58, 1)',
-            },
-            borderWidth: {
-              '3': '3px',
-            }
+  <!-- Tailwind Config (Stitch DESIGN.md Tokens) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'twilight-indigo': '#18213D',
+            'on-twilight': '#F8F6F3',
+            'on-twilight-muted': '#BDC5E9',
+            'roman-parchment': '#FAF2E1',
+            'on-parchment': '#3A3A3A',
+            'cream-paper': '#F8F6F3',
+            'on-cream': '#3A3A3A',
+            'ink': '#3A3A3A',
+            'ink-muted': '#5E5E5C',
+            'terracotta': '#E89B6C',
+            'on-terracotta': '#321200',
+            'sage': '#6B9B7E',
+            'on-sage': '#002112',
+            'wood-light': '#C98E5B',
+            'wood-mid': '#A9673C',
+            'wood-dark': '#6F3811',
+            'surface': '#FFFFFF',
+            'on-surface': '#3A3A3A',
+            'surface-warm': '#F2F0ED',
+            'on-surface-warm': '#3A3A3A',
+            'primary': '#18213D',
+            'on-primary': '#F8F6F3',
+            'secondary': '#E89B6C',
+            'on-secondary': '#321200',
+            'tertiary': '#6B9B7E',
+            'on-tertiary': '#002112',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Fredoka"', 'sans-serif'],
+            'headline': ['"Fredoka"', 'sans-serif'],
+            'title': ['"Fredoka"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Fredoka"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '180ms',
+            'island-pop': '420ms',
+            'mood-shift': '500ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'island-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+            'mood-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Motion, Focus & Touch Styles -->
+  <style>
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes shadowPulse {
+      0%, 100% { transform: scaleX(1); opacity: 0.28; }
+      50% { transform: scaleX(0.9); opacity: 0.18; }
+    }
+    @keyframes islandPop {
+      0% { transform: scale(0.86); }
+      100% { transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .shed-float {
+        animation: floatBob 4.5s ease-in-out infinite;
+      }
+      .shed-shadow {
+        animation: shadowPulse 4.5s ease-in-out infinite;
+      }
+      .shed-pop {
+        animation-name: islandPop;
+        animation-duration: 420ms;
+        animation-fill-mode: forwards;
+        /* Fallback for browsers without linear() support */
+        animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+        /* Physics-based spring overshoot */
+        animation-timing-function: linear(0, 0.25 10%, 0.78 24%, 1.07 44%, 1.03 60%, 0.99 78%, 1);
+      }
+    }
+
+    :where(a, button):focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    .carousel-deck {
+      touch-action: pan-y;
+    }
+  </style>
+</head>
+<body class="bg-cream-paper text-on-cream font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Skip Link -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-surface focus:text-ink focus:border-2 focus:border-ink focus:rounded-full focus:font-label"
+  >Skip to content</a>
+
+  <!-- Top Navigation (overlaid on hero mood band) -->
+  <header id="site-header" class="absolute top-0 inset-x-0 z-20 text-on-twilight transition-colors duration-mood-shift ease-mood-shift">
+    <div class="max-w-6xl mx-auto px-gutter-lg sm:px-page-margin pt-gutter-lg sm:pt-gutter-xl pb-gutter-sm sm:pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="#projects" class="font-display text-title-md sm:text-title-lg tracking-tight hover:opacity-80 transition-opacity duration-state-change shrink-0">
+        The Shed
+      </a>
+      <nav aria-label="Primary" class="flex items-center gap-gutter-md sm:gap-gutter-xl">
+        <a href="#projects" class="font-label text-label-sm sm:text-label-lg hover:opacity-75 transition-opacity duration-state-change">Projects</a>
+        <a href="#about" class="font-label text-label-sm sm:text-label-lg hover:opacity-75 transition-opacity duration-state-change">Mission</a>
+        <a href="#attic" class="font-label text-label-sm sm:text-label-lg hover:opacity-75 transition-opacity duration-state-change">Attic</a>
+        <a href="#contact" class="font-label text-label-sm sm:text-label-lg hover:opacity-75 transition-opacity duration-state-change">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="flex-1">
+    <h1 class="sr-only" tabindex="-1">The Shed — A small workshop for independent software projects</h1>
+
+    <!-- Section 1: Mood-Shifting Hero -->
+    <div id="hero-shell" class="relative bg-twilight-indigo text-on-twilight transition-colors duration-mood-shift ease-mood-shift overflow-hidden">
+      <!-- Subtle Space Star Sparkles -->
+      <div id="space-atmosphere" class="pointer-events-none absolute inset-0 transition-opacity duration-mood-shift ease-mood-shift opacity-100" aria-hidden="true">
+        <div class="absolute left-1/2 -translate-x-1/2 lg:translate-x-0 lg:left-[14%] top-[12%] lg:top-[22%] w-[320px] h-[320px] lg:w-[460px] lg:h-[460px] rounded-full opacity-20" style="background: radial-gradient(circle, #FFF4D2 0%, rgba(24,33,61,0) 70%);"></div>
+        <svg class="absolute left-[10%] lg:left-[8%] top-[14%] lg:top-[18%] w-3.5 h-3.5 lg:w-4 lg:h-4 text-on-twilight opacity-60" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/></svg>
+        <svg class="hidden lg:block absolute left-[42%] top-[14%] w-3 h-3 text-on-twilight opacity-40" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/></svg>
+        <svg class="absolute right-[12%] top-[18%] lg:top-[20%] w-3 h-3 lg:w-3.5 lg:h-3.5 text-on-twilight opacity-50" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/></svg>
+        <span class="hidden sm:block absolute left-[26%] top-[12%] w-1.5 h-1.5 rounded-full bg-on-twilight opacity-40"></span>
+        <span class="hidden sm:block absolute right-[28%] top-[12%] w-1 h-1 rounded-full bg-on-twilight opacity-50"></span>
+        <span class="hidden sm:block absolute left-[6%] bottom-[24%] w-1.5 h-1.5 rounded-full bg-on-twilight opacity-30"></span>
+      </div>
+
+      <!-- Subtle Sunlit Roman Glow -->
+      <div id="rome-atmosphere" class="pointer-events-none absolute inset-0 transition-opacity duration-mood-shift ease-mood-shift opacity-0" aria-hidden="true">
+        <div class="absolute left-1/2 -translate-x-1/2 lg:translate-x-0 lg:left-[14%] top-[12%] lg:top-[18%] w-[340px] h-[340px] lg:w-[480px] lg:h-[480px] rounded-full opacity-65" style="background: radial-gradient(circle, #FFFDF7 0%, rgba(250,242,225,0) 70%);"></div>
+      </div>
+
+      <section id="projects" class="relative z-10 max-w-6xl mx-auto px-gutter-lg sm:px-page-margin pt-20 sm:pt-28 pb-gutter-xl sm:pb-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-lg lg:gap-gutter-xl">
+
+          <!-- Left (Desktop) / Top (Mobile): Transparent Floating Mini-Island Shed -->
+          <div class="lg:col-span-6 flex flex-col items-center justify-center pt-gutter-xs lg:py-gutter-md">
+            <div id="shed-pop-wrapper" class="relative flex flex-col items-center">
+              <img
+                id="shed-island-img"
+                src="assets/images/shed-floating-space.webp"
+                alt="The Shed floating island workshop in space"
+                width="1024"
+                height="1024"
+                fetchpriority="high"
+                decoding="async"
+                class="shed-float w-64 sm:w-80 lg:w-full max-w-[440px] h-auto object-contain select-none pointer-events-none"
+              >
+              <div id="shed-shadow" class="shed-shadow w-40 sm:w-48 lg:w-56 h-4 lg:h-5 rounded-full bg-ink/40 blur-md -mt-1 lg:-mt-2 transition-colors duration-mood-shift ease-mood-shift" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Right (Desktop) / Bottom (Mobile): Peeking / Stacked Cards Carousel -->
+          <div class="lg:col-span-6 flex flex-col items-center lg:items-end justify-center">
+            <div
+              id="carousel-region"
+              aria-roledescription="carousel"
+              aria-label="Active projects"
+              class="w-full max-w-[342px] sm:max-w-[420px] flex flex-col items-center gap-gutter-md sm:gap-gutter-lg"
+            >
+              <!-- Stacked Card Deck -->
+              <div class="carousel-deck relative w-full pr-4 sm:pr-6 pt-1 sm:pt-2 pb-1 sm:pb-2">
+
+                <!-- Peeking Back Card (native button) -->
+                <button
+                  id="card-back"
+                  type="button"
+                  aria-label="Switch to Unravel Walks"
+                  class="absolute inset-y-1 sm:inset-y-2 left-3 sm:left-4 right-0 text-left bg-surface-warm text-on-surface-warm border-[3px] border-ink rounded-lg p-gutter-md sm:p-gutter-lg shadow-[4px_4px_0_#3A3A3A] rotate-[3deg] sm:rotate-[4deg] translate-x-1 sm:translate-x-2 translate-y-1.5 sm:translate-y-2 cursor-pointer transition-transform duration-state-change ease-state-change hover:translate-x-3 hover:translate-y-1 flex flex-col gap-gutter-sm sm:gap-gutter-md select-none"
+                >
+                  <img
+                    id="back-card-img"
+                    src="assets/images/projects/unravel-walks.jpg"
+                    alt=""
+                    width="1152"
+                    height="864"
+                    fetchpriority="low"
+                    decoding="async"
+                    class="w-full aspect-[4/3] object-cover rounded-md border-2 border-ink opacity-90 pointer-events-none"
+                  >
+                  <span class="flex flex-col gap-gutter-xs">
+                    <span id="back-card-title" class="font-title text-title-md sm:text-title-lg text-ink">Unravel Walks</span>
+                    <span id="back-card-desc" class="hidden sm:block font-body text-body-sm text-ink-muted line-clamp-2">GPS-guided historical walking tours you can buy, download, and explore offline.</span>
+                  </span>
+                </button>
+
+                <!-- Active Front Card -->
+                <article
+                  id="card-front"
+                  class="relative z-10 w-full bg-surface text-on-surface border-[3px] border-ink rounded-lg p-gutter-md sm:p-gutter-lg shadow-[5px_5px_0_#3A3A3A] flex flex-col gap-gutter-sm sm:gap-gutter-md"
+                >
+                  <img
+                    id="front-card-img"
+                    src="assets/images/projects/moonbound.jpg"
+                    alt="Minimalist illustration of a telescope aimed at a glowing crescent moon"
+                    width="1152"
+                    height="864"
+                    decoding="async"
+                    class="w-full aspect-[4/3] object-cover rounded-md border-2 border-ink"
+                  >
+                  <header class="flex flex-col gap-gutter-xs">
+                    <h2 id="front-card-title" class="font-title text-title-lg text-ink">Moonbound</h2>
+                    <p id="front-card-desc" class="font-body text-body-sm sm:text-body-md text-ink-muted text-pretty">
+                      A nightly planner for observing the Moon. See what's worth looking at tonight, when to look, and where to find it.
+                    </p>
+                  </header>
+                  <footer class="pt-gutter-xs flex items-center justify-between">
+                    <a
+                      id="front-card-action"
+                      href="https://moonbound.theshed.me"
+                      class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-ink hover:text-terracotta transition-colors duration-state-change"
+                    >
+                      <span>Learn more →</span>
+                    </a>
+                    <span
+                      id="front-card-status"
+                      class="hidden font-body text-label-sm text-ink-muted bg-surface-warm border-2 border-ink rounded-full px-gutter-md py-gutter-xs"
+                    >Coming soon</span>
+                  </footer>
+                </article>
+              </div>
+
+              <!-- Carousel Controls -->
+              <div class="flex items-center justify-center gap-gutter-md sm:pt-gutter-xs">
+                <button
+                  id="btn-prev"
+                  type="button"
+                  aria-label="Previous project"
+                  class="inline-flex items-center justify-center w-10 h-10 bg-surface text-ink border-2 border-ink rounded-full shadow-[2px_2px_0_#3A3A3A] transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+
+                <div class="flex items-center gap-gutter-xs px-gutter-xs" role="group" aria-label="Choose project">
+                  <button
+                    id="dot-0"
+                    type="button"
+                    aria-pressed="true"
+                    aria-label="Show Moonbound"
+                    class="inline-flex items-center justify-center min-w-[28px] min-h-[28px] rounded-full cursor-pointer"
+                  >
+                    <span id="dot-0-visual" class="w-3 h-3 rounded-full border-2 border-ink bg-terracotta opacity-100 transition-colors duration-state-change"></span>
+                  </button>
+                  <button
+                    id="dot-1"
+                    type="button"
+                    aria-pressed="false"
+                    aria-label="Show Unravel Walks"
+                    class="inline-flex items-center justify-center min-w-[28px] min-h-[28px] rounded-full cursor-pointer"
+                  >
+                    <span id="dot-1-visual" class="w-3 h-3 rounded-full border-2 border-ink bg-surface opacity-70 transition-opacity duration-state-change"></span>
+                  </button>
+                </div>
+
+                <button
+                  id="btn-next"
+                  type="button"
+                  aria-label="Next project"
+                  class="inline-flex items-center justify-center w-10 h-10 bg-surface text-ink border-2 border-ink rounded-full shadow-[2px_2px_0_#3A3A3A] transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+              </div>
+
+              <p id="carousel-status" class="sr-only" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rounded Cream-Paper Edge -->
+      <div class="h-6 sm:h-10 w-full bg-cream-paper rounded-t-xl" aria-hidden="true"></div>
+    </div>
+
+    <!-- Section 2: Mission ("About The Shed") -->
+    <section id="about" class="max-w-2xl mx-auto px-gutter-lg sm:px-page-margin py-gutter-xl sm:py-section">
+      <div class="flex flex-col gap-gutter-md sm:gap-gutter-lg text-center items-center">
+        <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-ink text-balance">
+          About The Shed
+        </h2>
+        <div class="flex flex-col gap-gutter-md max-w-prose text-left sm:text-center">
+          <p class="font-body text-body-md sm:text-body-lg text-ink text-pretty">
+            The Shed is a place where software tools are built to solve common problems.
+          </p>
+          <p class="font-body text-body-sm sm:text-body-md text-ink-muted text-pretty">
+            Ideas usually start small: noticing something that could work better, taking it apart, and trying to put it back together in a simpler way. Projects focus on turning those ideas into tools that are practical, focused, and ready to be used.
+          </p>
+          <p class="font-body text-body-sm sm:text-body-md text-ink-muted text-pretty">
+            The Shed exists for the joy of building things that work. It approaches problems with curiosity, experimentation, and a hands-on mindset, aiming to create solutions that feel thoughtful and straightforward.
+          </p>
+          <p class="font-body text-body-sm sm:text-body-md text-ink text-pretty">
+            What matters is making something useful — and enjoying the process of making it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: The Attic ("In the Attic" — Vintage Wooden Shelf) -->
+    <section id="attic" class="max-w-5xl mx-auto px-gutter-lg sm:px-page-margin py-gutter-xl sm:py-section">
+      <div class="flex flex-col gap-gutter-lg sm:gap-gutter-xl">
+        <header class="flex flex-col items-center text-center gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-ink">In the Attic</h2>
+          <p class="font-body text-body-sm sm:text-body-md text-ink-muted italic">Earlier builds and retired experiments</p>
+        </header>
+
+        <div class="flex flex-col items-stretch">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg md:px-gutter-lg items-end">
+
+            <!-- Keepsake 1: Lumen -->
+            <div class="flex flex-col items-stretch h-full">
+              <div class="px-gutter-md md:px-0 flex-1 flex flex-col">
+                <article class="flex-1 bg-surface text-on-surface border-2 border-ink rounded p-gutter-md shadow-[3px_3px_0_#3A3A3A] flex flex-col gap-gutter-sm">
+                  <img
+                    src="assets/images/projects/lumen.jpg"
+                    alt="Minimalist illustration of a classic brass telescope resting beside an open eyepiece case"
+                    width="1152"
+                    height="864"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full aspect-[4/3] object-cover rounded-sm border-2 border-ink"
+                  >
+                  <h3 class="font-title text-title-md text-ink">Lumen</h3>
+                  <p class="font-body text-body-sm text-ink-muted text-pretty">
+                    A guided field companion for telescope observation.
+                  </p>
+                </article>
+              </div>
+              <!-- Mobile Individual Shelf -->
+              <div class="md:hidden w-full" aria-hidden="true">
+                <div class="h-4 w-full bg-wood-light border-2 border-ink rounded-sm"></div>
+                <div class="h-2 w-full bg-wood-mid border-x-2 border-b-2 border-ink rounded-b-sm"></div>
+                <div class="flex justify-between px-8">
+                  <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><path d="M4 2H28V8L10 26H4V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>
+                  <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><path d="M28 2H4V8L22 26H28V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Keepsake 2: Morsel -->
+            <div class="flex flex-col items-stretch h-full">
+              <div class="px-gutter-md md:px-0 flex-1 flex flex-col">
+                <article class="flex-1 bg-surface text-on-surface border-2 border-ink rounded p-gutter-md shadow-[3px_3px_0_#3A3A3A] flex flex-col gap-gutter-sm">
+                  <img
+                    src="assets/images/projects/morsel.jpg"
+                    alt="Minimalist illustration of a small kitchen robot holding a printed recipe card"
+                    width="1152"
+                    height="864"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full aspect-[4/3] object-cover rounded-sm border-2 border-ink"
+                  >
+                  <h3 class="font-title text-title-md text-ink">Morsel</h3>
+                  <p class="font-body text-body-sm text-ink-muted text-pretty">
+                    Extract structured recipes from YouTube cooking videos using on-device AI.
+                  </p>
+                </article>
+              </div>
+              <!-- Mobile Individual Shelf -->
+              <div class="md:hidden w-full" aria-hidden="true">
+                <div class="h-4 w-full bg-wood-light border-2 border-ink rounded-sm"></div>
+                <div class="h-2 w-full bg-wood-mid border-x-2 border-b-2 border-ink rounded-b-sm"></div>
+                <div class="flex justify-between px-8">
+                  <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><path d="M4 2H28V8L10 26H4V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>
+                  <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><path d="M28 2H4V8L22 26H28V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Keepsake 3: Moonlit -->
+            <div class="flex flex-col items-stretch h-full">
+              <div class="px-gutter-md md:px-0 flex-1 flex flex-col">
+                <article class="flex-1 bg-surface text-on-surface border-2 border-ink rounded p-gutter-md shadow-[3px_3px_0_#3A3A3A] flex flex-col gap-gutter-sm">
+                  <img
+                    src="assets/images/projects/moonlit.jpg"
+                    alt="Minimalist illustration of an open bedtime storybook beneath a softly glowing moon"
+                    width="1152"
+                    height="864"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full aspect-[4/3] object-cover rounded-sm border-2 border-ink"
+                  >
+                  <h3 class="font-title text-title-md text-ink">Moonlit</h3>
+                  <p class="font-body text-body-sm text-ink-muted text-pretty">
+                    Gentle, personalized bedtime stories for kids, generated with a single tap.
+                  </p>
+                </article>
+              </div>
+              <!-- Mobile Individual Shelf -->
+              <div class="md:hidden w-full" aria-hidden="true">
+                <div class="h-4 w-full bg-wood-light border-2 border-ink rounded-sm"></div>
+                <div class="h-2 w-full bg-wood-mid border-x-2 border-b-2 border-ink rounded-b-sm"></div>
+                <div class="flex justify-between px-8">
+                  <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><path d="M4 2H28V8L10 26H4V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>
+                  <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><path d="M28 2H4V8L22 26H28V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Desktop Wide Vintage Wooden Shelf Plank + 2 Dark Brackets -->
+          <div class="hidden md:block relative w-full" aria-hidden="true">
+            <div class="h-5 w-full bg-wood-light border-2 border-ink rounded-sm relative overflow-hidden">
+              <svg class="w-full h-full opacity-25 text-wood-dark" preserveAspectRatio="none" viewBox="0 0 800 20" fill="none">
+                <path d="M20 7 H260 M310 12 H620 M660 6 H780" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="h-2.5 w-full bg-wood-mid border-x-2 border-b-2 border-ink rounded-b-sm shadow-[0_4px_0_rgba(58,58,58,0.12)]"></div>
+            <div class="flex justify-between px-16 lg:px-24">
+              <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
+                <path d="M4 2H28V8L10 26H4V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
+              <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
+                <path d="M28 2H4V8L22 26H28V2Z" fill="#6F3811" stroke="#3A3A3A" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Quiet Contact -->
+    <section id="contact" class="max-w-2xl mx-auto px-gutter-lg sm:px-page-margin pt-gutter-xl pb-gutter-xl sm:pb-section text-center">
+      <div class="flex flex-col items-center gap-gutter-xs sm:gap-gutter-sm">
+        <p class="font-body text-body-sm sm:text-body-md text-ink-muted">
+          For questions, feedback, or potential collaborations:
+        </p>
+        <a href="mailto:hi.theshed@gmail.com" class="font-title text-title-md text-ink underline decoration-2 underline-offset-4 hover:text-terracotta transition-colors duration-state-change">
+          hi.theshed@gmail.com
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-cream-paper border-t-2 border-ink/10 py-gutter-lg sm:py-gutter-xl px-gutter-lg sm:px-page-margin text-center">
+    <p class="font-body text-body-sm text-ink-muted">
+      The Shed — A small workshop for independent software projects
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var projects = [
+        {
+          id: 'space',
+          title: 'Moonbound',
+          desc: 'A nightly planner for observing the Moon. See what's worth looking at tonight, when to look, and where to find it.',
+          img: 'assets/images/projects/moonbound.jpg',
+          imgAlt: 'Minimalist illustration of a telescope aimed at a glowing crescent moon',
+          shedImg: 'assets/images/shed-floating-space.webp',
+          shedAlt: 'The Shed floating island workshop in space',
+          url: 'https://moonbound.theshed.me',
+          comingSoon: false
+        },
+        {
+          id: 'rome',
+          title: 'Unravel Walks',
+          desc: 'GPS-guided historical walking tours you can buy, download, and explore offline.',
+          img: 'assets/images/projects/unravel-walks.jpg',
+          imgAlt: 'Minimalist illustration of a sunlit Roman archway and winding cobblestone path',
+          shedImg: 'assets/images/shed-floating-rome.webp',
+          shedAlt: 'The Shed floating island workshop in Ancient Rome',
+          url: '',
+          comingSoon: true
+        }
+      ];
+
+      var activeIndex = 0;
+      var reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      var siteHeader = document.getElementById('site-header');
+      var heroShell = document.getElementById('hero-shell');
+      var spaceAtmo = document.getElementById('space-atmosphere');
+      var romeAtmo = document.getElementById('rome-atmosphere');
+      var shedPopWrapper = document.getElementById('shed-pop-wrapper');
+      var shedImg = document.getElementById('shed-island-img');
+      var shedShadow = document.getElementById('shed-shadow');
+
+      var carouselRegion = document.getElementById('carousel-region');
+      var carouselDeck = carouselRegion.querySelector('.carousel-deck');
+      var carouselStatus = document.getElementById('carousel-status');
+
+      var frontImg = document.getElementById('front-card-img');
+      var frontTitle = document.getElementById('front-card-title');
+      var frontDesc = document.getElementById('front-card-desc');
+      var frontAction = document.getElementById('front-card-action');
+      var frontStatus = document.getElementById('front-card-status');
+
+      var cardBack = document.getElementById('card-back');
+      var backImg = document.getElementById('back-card-img');
+      var backTitle = document.getElementById('back-card-title');
+      var backDesc = document.getElementById('back-card-desc');
+
+      var dot0 = document.getElementById('dot-0');
+      var dot1 = document.getElementById('dot-1');
+      var dot0Visual = document.getElementById('dot-0-visual');
+      var dot1Visual = document.getElementById('dot-1-visual');
+
+      function applyProject(index, animatePop) {
+        activeIndex = (index + projects.length) % projects.length;
+        var current = projects[activeIndex];
+        var next = projects[(activeIndex + 1) % projects.length];
+
+        if (current.id === 'space') {
+          heroShell.classList.remove('bg-roman-parchment', 'text-on-parchment');
+          heroShell.classList.add('bg-twilight-indigo', 'text-on-twilight');
+          siteHeader.classList.remove('text-on-parchment');
+          siteHeader.classList.add('text-on-twilight');
+          shedShadow.classList.remove('bg-ink/30');
+          shedShadow.classList.add('bg-ink/40');
+          spaceAtmo.classList.remove('opacity-0');
+          spaceAtmo.classList.add('opacity-100');
+          romeAtmo.classList.remove('opacity-100');
+          romeAtmo.classList.add('opacity-0');
+          dot0Visual.classList.add('bg-terracotta', 'opacity-100');
+          dot0Visual.classList.remove('bg-surface', 'opacity-70');
+          dot1Visual.classList.add('bg-surface', 'opacity-70');
+          dot1Visual.classList.remove('bg-terracotta', 'opacity-100');
+        } else {
+          heroShell.classList.remove('bg-twilight-indigo', 'text-on-twilight');
+          heroShell.classList.add('bg-roman-parchment', 'text-on-parchment');
+          siteHeader.classList.remove('text-on-twilight');
+          siteHeader.classList.add('text-on-parchment');
+          shedShadow.classList.remove('bg-ink/40');
+          shedShadow.classList.add('bg-ink/30');
+          spaceAtmo.classList.remove('opacity-100');
+          spaceAtmo.classList.add('opacity-0');
+          romeAtmo.classList.remove('opacity-0');
+          romeAtmo.classList.add('opacity-100');
+          dot1Visual.classList.add('bg-terracotta', 'opacity-100');
+          dot1Visual.classList.remove('bg-surface', 'opacity-70');
+          dot0Visual.classList.add('bg-surface', 'opacity-70');
+          dot0Visual.classList.remove('bg-terracotta', 'opacity-100');
+        }
+
+        dot0.setAttribute('aria-pressed', activeIndex === 0 ? 'true' : 'false');
+        dot1.setAttribute('aria-pressed', activeIndex === 1 ? 'true' : 'false');
+
+        shedImg.src = current.shedImg;
+        shedImg.alt = current.shedAlt;
+        if (animatePop && !reducedMotionQuery.matches) {
+          shedPopWrapper.classList.remove('shed-pop');
+          void shedPopWrapper.offsetWidth;
+          shedPopWrapper.classList.add('shed-pop');
+        }
+
+        frontImg.src = current.img;
+        frontImg.alt = current.imgAlt;
+        frontTitle.textContent = current.title;
+        frontDesc.textContent = current.desc;
+
+        if (current.comingSoon) {
+          frontAction.classList.add('hidden');
+          frontStatus.classList.remove('hidden');
+        } else {
+          frontAction.href = current.url;
+          frontAction.classList.remove('hidden');
+          frontStatus.classList.add('hidden');
+        }
+
+        backImg.src = next.img;
+        backTitle.textContent = next.title;
+        backDesc.textContent = next.desc;
+        cardBack.setAttribute('aria-label', 'Switch to ' + next.title);
+
+        if (animatePop) {
+          carouselStatus.textContent = 'Showing ' + current.title + ' (' + (activeIndex + 1) + ' of ' + projects.length + ')';
+        }
+      }
+
+      document.getElementById('btn-prev').addEventListener('click', function () {
+        applyProject(activeIndex - 1, true);
+      });
+      document.getElementById('btn-next').addEventListener('click', function () {
+        applyProject(activeIndex + 1, true);
+      });
+      cardBack.addEventListener('click', function () {
+        applyProject(activeIndex + 1, true);
+      });
+      dot0.addEventListener('click', function () {
+        if (activeIndex !== 0) applyProject(0, true);
+      });
+      dot1.addEventListener('click', function () {
+        if (activeIndex !== 1) applyProject(1, true);
+      });
+
+      carouselRegion.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          applyProject(activeIndex - 1, true);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          applyProject(activeIndex + 1, true);
+        }
+      });
+
+      var touchStartX = 0;
+      var touchStartY = 0;
+      carouselDeck.addEventListener('touchstart', function (e) {
+        if (e.changedTouches.length === 1) {
+          touchStartX = e.changedTouches[0].clientX;
+          touchStartY = e.changedTouches[0].clientY;
+        }
+      }, { passive: true });
+      carouselDeck.addEventListener('touchend', function (e) {
+        if (e.changedTouches.length === 1) {
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          var dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            applyProject(dx < 0 ? activeIndex + 1 : activeIndex - 1, true);
           }
         }
-      }
-    </script>
+      }, { passive: true });
 
-    <!-- Smooth Scroll & Animations -->
-    <style>
-      html {
-        scroll-behavior: smooth;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        .scroll-bounce {
-          animation: none !important;
-        }
-      }
-      @keyframes bounce {
-        0%, 100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-      }
-      .scroll-bounce {
-        animation: bounce 2s ease-in-out infinite;
-      }
-    </style>
-</head>
-<body class="antialiased bg-light-cream text-charcoal">
-
-    <!-- Navigation -->
-    <nav class="fixed top-0 right-0 z-50 p-4 sm:p-6">
-      <ul class="flex gap-3 text-base sm:gap-4 sm:text-lg">
-        <li><a href="#about" class="px-4 py-2 bg-light-cream/90 text-charcoal hover:bg-warm-orange hover:text-white rounded-full border-3 border-charcoal shadow-comic hover:shadow-comic-hover transition-all">About</a></li>
-        <li><a href="#projects" class="px-4 py-2 bg-light-cream/90 text-charcoal hover:bg-warm-orange hover:text-white rounded-full border-3 border-charcoal shadow-comic hover:shadow-comic-hover transition-all">Projects</a></li>
-        <li><a href="#contact" class="px-4 py-2 bg-light-cream/90 text-charcoal hover:bg-warm-orange hover:text-white rounded-full border-3 border-charcoal shadow-comic hover:shadow-comic-hover transition-all">Contact</a></li>
-      </ul>
-    </nav>
-
-    <main>
-
-      <!-- Hero Section -->
-      <section id="hero" class="relative h-screen w-full">
-        <img
-          src="assets/images/the-shed.png"
-          alt="The Shed - A whimsical workshop illustration"
-          class="w-full h-full object-cover object-center"
-          loading="eager"
-        />
-        <!-- Scroll Down Button -->
-        <a href="#about" class="absolute bottom-8 left-0 right-0 mx-auto w-14 h-14 flex items-center justify-center bg-light-cream/90 hover:bg-warm-orange rounded-full border-4 border-charcoal shadow-comic hover:shadow-comic-hover transition-all scroll-bounce group">
-          <svg class="w-6 h-6 stroke-charcoal group-hover:stroke-white transition-colors" fill="none" stroke-width="3" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 5v14M19 12l-7 7-7-7"/>
-          </svg>
-        </a>
-      </section>
-
-      <!-- About Section -->
-      <section id="about" class="px-6 py-20">
-        <div class="max-w-2xl mx-auto">
-          <h2 class="text-3xl sm:text-4xl mb-6 text-center text-charcoal font-bold">About The Shed</h2>
-          <div class="space-y-4 text-lg sm:text-xl leading-relaxed text-warm-gray">
-            <p>The Shed is a place where software tools are built to solve common problems.</p>
-            <p>Ideas usually start small: noticing something that could work better, taking it apart, and trying to put it back together in a simpler way. Projects focus on turning those ideas into tools that are practical, focused, and ready to be used.</p>
-            <p>The Shed exists for the joy of building things that work. It approaches problems with curiosity, experimentation, and a hands-on mindset, aiming to create solutions that feel thoughtful and straightforward.</p>
-            <p>What matters is making something useful — and enjoying the process of making it.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Projects Section -->
-      <section id="projects" class="px-6 py-20">
-        <div class="max-w-6xl mx-auto">
-          <h2 class="text-3xl sm:text-4xl mb-12 text-center text-charcoal font-bold">Projects</h2>
-          <div class="grid gap-6 md:grid-cols-3 md:gap-8">
-
-            <!-- Lumen -->
-            <article class="flex flex-col border border-border-gray rounded-lg bg-white shadow-md hover:shadow-xl transition-shadow overflow-hidden">
-              <img src="assets/images/projects/lumen.jpg" alt="Whimsical illustration of a brass telescope on a tripod under a starry night sky with a case of eyepieces" class="w-full aspect-square object-cover" loading="lazy" />
-              <div class="flex flex-col flex-1 p-6">
-                <h3 class="text-2xl mb-3 text-charcoal font-bold">Lumen</h3>
-                <p class="text-warm-gray mb-4 text-base sm:text-lg">A guided field companion for telescope observation. Set up, select an object, and get the right eyepiece recommendation for what you want to see.</p>
-                <div class="text-base mt-auto">
-                  <a href="projects/lumen/" class="text-sky-blue hover:text-warm-orange font-semibold underline decoration-2 decoration-sky-blue/50 hover:decoration-warm-orange transition-colors">Learn more →</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Moonbound -->
-            <article class="flex flex-col border border-border-gray rounded-lg bg-white shadow-md hover:shadow-xl transition-shadow overflow-hidden">
-              <img src="assets/images/projects/moonbound.jpg" alt="Whimsical illustration of a telescope with a phone mounted on it, pointed at a glowing full moon" class="w-full aspect-square object-cover" loading="lazy" />
-              <div class="flex flex-col flex-1 p-6">
-                <h3 class="text-2xl mb-3 text-charcoal font-bold">Moonbound</h3>
-                <p class="text-warm-gray mb-4 text-base sm:text-lg">A nightly planner for observing the Moon. See what's worth looking at tonight, when to look, and where to find it.</p>
-                <div class="text-base mt-auto">
-                  <a href="projects/moonbound/" class="text-sky-blue hover:text-warm-orange font-semibold underline decoration-2 decoration-sky-blue/50 hover:decoration-warm-orange transition-colors">Learn more →</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Unfold -->
-            <article class="flex flex-col border border-border-gray rounded-lg bg-white shadow-md hover:shadow-xl transition-shadow overflow-hidden">
-              <img src="assets/images/projects/unfold.jpg" alt="Whimsical illustration of a phone showing a walking route next to a map, compass, and hiking boots" class="w-full aspect-square object-cover" loading="lazy" />
-              <div class="flex flex-col flex-1 p-6">
-                <h3 class="text-2xl mb-3 text-charcoal font-bold">Unfold</h3>
-                <p class="text-warm-gray mb-4 text-base sm:text-lg">GPS-guided walking tours you can buy, download, and explore offline.</p>
-                <div class="text-base mt-auto">
-                  <span class="text-warm-gray/60">Coming soon</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Morsel -->
-            <article class="flex flex-col border border-border-gray rounded-lg bg-white shadow-md hover:shadow-xl transition-shadow overflow-hidden">
-              <img src="assets/images/projects/morsel.jpg" alt="Whimsical illustration of a little robot printing a recipe next to a TV playing a cooking video" class="w-full aspect-square object-cover" loading="lazy" />
-              <div class="flex flex-col flex-1 p-6">
-                <h3 class="text-2xl mb-3 text-charcoal font-bold">Morsel</h3>
-                <p class="text-warm-gray mb-4 text-base sm:text-lg">Extract structured recipes from YouTube cooking videos using on-device AI.</p>
-                <div class="text-base mt-auto">
-                  <span class="text-warm-gray/60">In the attic</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Moonlit -->
-            <article class="flex flex-col border border-border-gray rounded-lg bg-white shadow-md hover:shadow-xl transition-shadow overflow-hidden">
-              <img src="assets/images/projects/moonlit.jpg" alt="Whimsical illustration of a glowing moon orb next to an open storybook with sparkles drifting from its pages" class="w-full aspect-square object-cover" loading="lazy" />
-              <div class="flex flex-col flex-1 p-6">
-                <h3 class="text-2xl mb-3 text-charcoal font-bold">Moonlit</h3>
-                <p class="text-warm-gray mb-4 text-base sm:text-lg">Gentle, personalized bedtime stories for kids, generated with a single tap.</p>
-                <div class="text-base mt-auto">
-                  <span class="text-warm-gray/60">In the attic</span>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- Contact Section -->
-      <section id="contact" class="px-6 py-20">
-        <div class="max-w-xl mx-auto text-center">
-          <h2 class="text-3xl sm:text-4xl mb-6 text-center text-charcoal font-bold">Contact</h2>
-          <p class="text-lg sm:text-xl mb-6 text-warm-gray">
-            For questions, feedback, or potential collaborations:
-          </p>
-          <a href="mailto:hi.theshed@gmail.com" class="text-lg sm:text-xl text-sky-blue hover:text-warm-orange font-semibold underline decoration-2 decoration-sky-blue/50 hover:decoration-warm-orange transition-colors">
-            hi.theshed@gmail.com
-          </a>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-8 text-center text-base text-warm-gray">
-      <p>The Shed — A small workshop for independent software projects</p>
-    </footer>
-
+      window.addEventListener('load', function () {
+        var preloadRome = new Image();
+        preloadRome.src = 'assets/images/shed-floating-rome.webp';
+      });
+    })();
+  </script>
 </body>
 </html>
